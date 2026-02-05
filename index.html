@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poushi, Will You Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: white; font-family: 'Arial', sans-serif; }
+        .yes-button { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div id="proposal-section" class="text-center">
+        <img id="main-sticker" src="https://media.tenor.com/f1v970A5z3UAAAAi/milk-8bit.gif" alt="Cute Panda" class="mx-auto w-64 h-64 mb-6">
+        
+        <h1 id="question" class="text-3xl md:text-4xl font-bold mb-10 text-gray-800">Poushi, will you be my Valentine?</h1>
+        
+        <div class="flex flex-wrap justify-center items-center gap-4">
+            <button id="yesBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-8 rounded-lg text-xl yes-button">Yes</button>
+            <button id="noBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg text-xl">No</button>
+        </div>
+    </div>
+
+    <div id="success-section" class="hidden text-center">
+        <img src="https://media.tenor.com/gU_Pb_6Y50IAAAAi/bear-kiss-bear-kisses.gif" alt="Happy Kiss" class="mx-auto w-64 h-64 mb-6">
+        <h1 class="text-4xl font-bold text-gray-800">Yay! I knew it! ❤️</h1>
+    </div>
+
+    <script>
+        const noMessages = [
+            "No", "Are you sure?", "Poushi, really?", "Think again!", 
+            "Last chance!", "Surely not?", "You might regret this!", 
+            "Give it another thought!", "Are you absolutely sure?", 
+            "This could be a mistake!", "Have a heart!", 
+            "Don't be so cold!", "Change of mind?", 
+            "Wouldn't you reconsider?", "Is that your final answer?"
+        ];
+
+        let messageIndex = 0;
+        let scale = 1;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainSticker = document.getElementById('main-sticker');
+        const proposalSection = document.getElementById('proposal-section');
+        const successSection = document.getElementById('success-section');
+
+        noBtn.addEventListener('click', () => {
+            // Update No button text
+            messageIndex = (messageIndex + 1) % noMessages.length;
+            noBtn.textContent = noMessages[messageIndex];
+
+            // Make Yes button grow
+            scale += 0.4;
+            yesBtn.style.transform = `scale(${scale})`;
+            
+            // Change sticker to a slightly sadder one
+            if(messageIndex === 1) {
+                mainSticker.src = "https://media.tenor.com/T_9v7967964AAAAi/milk-and-mocha.gif";
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            proposalSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
